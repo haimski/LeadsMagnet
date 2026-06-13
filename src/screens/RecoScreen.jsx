@@ -1,0 +1,303 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
+import { useApp } from '../store'
+import { computeScores, formatNIS } from '../utils/scoring'
+
+function LeadsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
+      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+    </svg>
+  )
+}
+
+function OpsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
+      <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+    </svg>
+  )
+}
+
+function SalesIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
+      <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+    </svg>
+  )
+}
+
+function RetentionIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
+      <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+    </svg>
+  )
+}
+
+function TransformIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
+      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/>
+    </svg>
+  )
+}
+
+const ALL_CARDS = [
+  {
+    id: 'leads',
+    icon: <LeadsIcon />,
+    title: 'מערכת ניהול לידים אוטומטית',
+    type: 'ניהול לידים',
+    weight: 0.35,
+    trigger: (s) => s.leadsMgmt > 25,
+    desc: (d) => `העסק שלך מפסיד לידים בגלל זמן מענה של ${d.responseTime || 'שעות רבות'}. מערכת אוטומטית תשיב בשניות ותגדיל את אחוז הסגירה.`,
+    benefits: [
+      'מענה אוטומטי ללידים תוך שניות',
+      'ניקוד וסינון לידים לפי פוטנציאל',
+      'פולואפ אוטומטי לאחר יצירת קשר',
+      'דאשבורד מכירות בזמן אמת',
+    ],
+    deliverables: [
+      'הגדרת CRM מותאם לעסק',
+      'תבניות מענה אוטומטי',
+      'זרימת עבודה לניהול לידים',
+      'הדרכת צוות',
+    ],
+  },
+  {
+    id: 'ops',
+    icon: <OpsIcon />,
+    title: 'אוטומציה של תהליכים תפעוליים',
+    type: 'תפעול',
+    weight: 0.30,
+    trigger: (s) => s.adminScore > 25,
+    desc: (d) => `${d.adminHours || 10} שעות שבועיות על עבודה ידנית — זה ${Math.round((d.adminHours || 10) * 4)} שעות בחודש שאפשר לפנות לצמיחה.`,
+    benefits: [
+      'הנפקת הצעות מחיר וחשבוניות אוטומטית',
+      'תזכורות ופולואפ ללקוחות',
+      'דוחות שבועיים אוטומטיים',
+      'סנכרון בין כלי העבודה',
+    ],
+    deliverables: [
+      'מיפוי תהליכים נוכחיים',
+      'בניית אוטומציות בפלטפורמה מועדפת',
+      'בדיקות ואופטימיזציה',
+      'תיעוד ומדריך שימוש',
+    ],
+  },
+  {
+    id: 'sales',
+    icon: <SalesIcon />,
+    title: 'שיפור תהליך המכירה',
+    type: 'מכירות',
+    weight: 0.25,
+    trigger: (s) => s.salesScore > 25,
+    desc: (d) => `אחוז סגירה של ${d.closingRate || 30}% אומר שרוב הפניות לא הופכות ללקוחות. שיפור מהסקריפט, פולואפ ועוד יכול להכפיל את ההכנסה.`,
+    benefits: [
+      'סקריפט מכירה מותאם לתחום',
+      'מדידת שלבים בתהליך המכירה',
+      'אוטומציה של שליחת הצעות',
+      'עוקב הצעות מחיר',
+    ],
+    deliverables: [
+      'ביקורת תהליך מכירה קיים',
+      'סקריפט מכירה מותאם אישית',
+      'תבניות הצעות מחיר',
+      'מדדי ביצוע ומעקב',
+    ],
+  },
+  {
+    id: 'retention',
+    icon: <RetentionIcon />,
+    title: 'תכנית שימור וחזרת לקוחות',
+    type: 'שימור',
+    weight: 0.20,
+    trigger: (s) => s.retentionScore > 25,
+    desc: (d) => `עם ${d.returnRate || 40}% חזרת לקוחות, יש פוטנציאל ענק לגדול ממה שכבר יש לך. שימור עולה פחות מגיוס.`,
+    benefits: [
+      'מערכת ביקורות אוטומטית',
+      'ניוזלטר ממוקד עם תוכן ערך',
+      'תכנית נאמנות לקוחות',
+      'סקרי שביעות רצון',
+    ],
+    deliverables: [
+      'הגדרת תהליך ביקורות',
+      'בניית רשימת תפוצה',
+      'תבניות ניוזלטר חודשי',
+      'מדדי שימור',
+    ],
+  },
+  {
+    id: 'transform',
+    icon: <TransformIcon />,
+    title: 'טרנספורמציה דיגיטלית מלאה',
+    type: 'כולל',
+    weight: 0.40,
+    trigger: (s) => s.leakScore >= 50,
+    desc: (d) => `מדד נזילות גבוה מצביע על כך שהעסק שלך יכול ליהנות ממסגרת עבודה דיגיטלית מלאה — חיסכון גדול בזמן והגדלת הכנסות.`,
+    benefits: [
+      'ניהול לקוחות מרכזי (CRM)',
+      'אוטומציה שיווקית ומכירתית',
+      'דאשבורד ניהולי בזמן אמת',
+      'אינטגרציה של כל הכלים',
+    ],
+    deliverables: [
+      'מיפוי מלא של העסק',
+      'תכנית דיגיטל מותאמת',
+      'יישום שלב אחר שלב',
+      'ליווי שוטף',
+    ],
+  },
+]
+
+function Accordion({ title, items }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="border border-borderClr rounded-xl overflow-hidden mt-3">
+      <button
+        onClick={() => setOpen(o => !o)}
+        className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-navy bg-white hover:bg-primary-light transition-colors">
+        <span>{title}</span>
+        <span className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>▾</span>
+      </button>
+      {open && (
+        <ul className="px-4 pb-3 bg-white space-y-1.5">
+          {items.map((item, i) => (
+            <li key={i} className="flex items-center gap-2 text-sm text-slate">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+export default function RecoScreen() {
+  const { leadData, showToast } = useApp()
+  const navigate = useNavigate()
+
+  const stored = (() => {
+    try { return JSON.parse(localStorage.getItem('bx_leadData') || '{}') } catch { return {} }
+  })()
+  const data = Object.keys(leadData).length > 0 ? leadData : stored
+
+  const scores = computeScores(data)
+  const { monthlyLoss } = scores
+
+  const selectedCards = ALL_CARDS
+    .filter(c => c.trigger(scores))
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, 3)
+
+  const displayCards = selectedCards.length > 0 ? selectedCards : ALL_CARDS.slice(0, 3)
+
+  const handleShare = () => {
+    const url = window.location.origin + '?ref=share'
+    navigator.clipboard.writeText(url).then(() => showToast('הקישור הועתק ללוח!'))
+      .catch(() => showToast('העתק קישור: ' + url))
+  }
+
+  return (
+    <>
+      <Header />
+      <main className="max-w-3xl mx-auto px-4 py-8 animate-fadeInUp">
+        <div className="text-center mb-8">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-navy mb-2">תכנית הפעולה שלך</h1>
+          <p className="text-slate">
+            על סמך הניתוח, המלצנו על {displayCards.length} צעדים שיביאו לחיסכון של עד{' '}
+            <strong className="text-ok">{formatNIS(roiPotential(scores))}</strong> בחודש
+          </p>
+        </div>
+
+        <div className="space-y-5 mb-10">
+          {displayCards.map((card, idx) => {
+            const roi = Math.round(monthlyLoss * card.weight / 3)
+            return (
+              <div key={card.id} className="bg-white rounded-2xl shadow-card border border-borderClr p-6 animate-fadeInUp" style={{ animationDelay: `${idx * 0.1}s` }}>
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-primary-light rounded-xl flex items-center justify-center flex-shrink-0">
+                    {card.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      <span className="text-xs bg-primary-light text-primary font-semibold px-2.5 py-0.5 rounded-full">{card.type}</span>
+                      <span className="text-xs text-ok font-semibold">פוטנציאל: {formatNIS(roi)} / חודש</span>
+                    </div>
+                    <h2 className="text-lg font-bold text-navy mb-2">{card.title}</h2>
+                    <p className="text-slate text-sm leading-relaxed mb-3">{card.desc(data)}</p>
+
+                    <div>
+                      <p className="text-xs font-bold text-navy mb-2">יתרונות עיקריים:</p>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">
+                        {card.benefits.map((b, i) => (
+                          <li key={i} className="flex items-center gap-2 text-sm text-slate">
+                            <span className="text-ok text-base leading-none">✓</span>
+                            {b}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Accordion title="מה כלול בשירות?" items={card.deliverables} />
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Final CTA */}
+        <div className="bg-navy rounded-2xl p-8 text-center text-white">
+          <h2 className="text-2xl font-extrabold mb-2">מוכן להתחיל?</h2>
+          <p className="opacity-80 mb-6 text-sm leading-relaxed">
+            נשמח לשוחח ולהציג לך כיצד אנחנו יכולים לממש את הפוטנציאל שזיהינו בעסק שלך.<br />
+            ייעוץ ראשוני ללא עלות וללא התחייבות.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <a
+              href="tel:+972500000000"
+              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold px-8 py-3 rounded-full transition-colors">
+              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              התקשר עכשיו
+            </a>
+            <a
+              href="mailto:info@example.com?subject=ייעוץ אוטומציה עסקית"
+              className="inline-flex items-center justify-center gap-2 bg-white text-navy font-bold px-8 py-3 rounded-full hover:bg-primary-light transition-colors">
+              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-navy">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              שלח מייל
+            </a>
+          </div>
+          <p className="text-xs opacity-60 mt-4">
+            {data.fullName ? `${data.fullName}, ` : ''}
+            נחזור אליך תוך יום עסקים אחד
+          </p>
+        </div>
+      </main>
+
+      {/* Share button */}
+      <button
+        onClick={handleShare}
+        className="fixed bottom-6 left-6 bg-white border border-borderClr shadow-cardHover text-primary font-semibold text-sm px-4 py-2.5 rounded-full flex items-center gap-2 hover:bg-primary-light transition-colors z-50">
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-primary">
+          <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+        </svg>
+        שתף
+      </button>
+
+      <Footer />
+    </>
+  )
+}
+
+function roiPotential(scores) {
+  return scores.roiPotential
+}
