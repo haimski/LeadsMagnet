@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { useApp } from '../store'
 import { computeScores, formatNIS } from '../utils/scoring'
@@ -294,7 +293,6 @@ export default function RecoScreen() {
 
   return (
     <>
-      <Header />
       <main className="max-w-3xl mx-auto px-4 py-8 animate-fadeInUp">
         <div className="text-center mb-8">
           <p className="text-primary font-bold text-xs uppercase tracking-widest mb-2">תוכנית פעולה אישית</p>

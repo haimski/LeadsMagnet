@@ -13,7 +13,6 @@ import {
   Legend,
 } from 'chart.js'
 import { Bar, Radar } from 'react-chartjs-2'
-import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { useApp } from '../store'
 import { computeScores, formatNIS } from '../utils/scoring'
@@ -228,7 +227,6 @@ export default function DashboardScreen() {
 
   return (
     <>
-      <Header />
       <main className="max-w-3xl mx-auto px-4 py-8 animate-fadeInUp">
 
         {/* Hero banner — Synergix dark blue */}
