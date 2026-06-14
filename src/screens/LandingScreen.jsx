@@ -120,16 +120,6 @@ export default function LandingScreen() {
           </div>
         </section>
 
-        {/* Social proof strip */}
-        <section className="bg-white border-b border-borderClr py-8 px-5 text-center">
-          <p className="text-slate text-sm font-medium mb-5 uppercase tracking-widest">טכנולוגיה בשירות המובילים בשוק</p>
-          <div className="flex flex-wrap justify-center items-center gap-8 opacity-40">
-            {['ChatGPT', 'Make.com', 'Zapier', 'HubSpot', 'Monday'].map(name => (
-              <span key={name} className="font-bold text-navy text-sm tracking-wide">{name}</span>
-            ))}
-          </div>
-        </section>
-
         {/* Feature cards */}
         <section className="max-w-4xl mx-auto px-5 py-14">
           <h2 className="text-2xl font-extrabold text-navy text-center mb-2">מה תקבל בסוף הסריקה?</h2>
