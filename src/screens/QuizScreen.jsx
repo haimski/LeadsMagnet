@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -38,6 +38,11 @@ export default function QuizScreen() {
 
   const [step, setStep] = useState(1)
   const [errors, setErrors] = useState({})
+
+  // Scroll to top after every step change, once the new step has rendered
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [step])
 
   // Step 1
   const [bizName, setBizName] = useState('')
@@ -99,8 +104,6 @@ export default function QuizScreen() {
     return errs
   }
 
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
-
   const handleNext = () => {
     const errs = validateStep()
     if (Object.keys(errs).length > 0) {
@@ -141,7 +144,6 @@ export default function QuizScreen() {
 
     if (step < TOTAL_STEPS) {
       setStep(s => s + 1)
-      scrollTop()
     }
   }
 
@@ -184,7 +186,6 @@ export default function QuizScreen() {
     if (step > 1) {
       setStep(s => s - 1)
       setErrors({})
-      scrollTop()
     }
   }
 
