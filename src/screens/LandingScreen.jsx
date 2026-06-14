@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import Header from '../components/Header'
 import Footer from '../components/Footer'
 
 function DashboardMockup() {
@@ -70,7 +69,6 @@ export default function LandingScreen() {
 
   return (
     <>
-      <Header />
       <main>
         {/* Hero — dark blue gradient */}
         <section style={{ background: 'linear-gradient(135deg, #1A6FE8 0%, #0D1B3E 60%)' }} className="relative overflow-hidden">
@@ -95,10 +93,10 @@ export default function LandingScreen() {
             {/* Right: headline + CTA */}
             <div className="w-full sm:w-1/2 text-right animate-fadeInUp">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-4">
-                גלה כמה כסף העסק שלך מפסיד בכל חודש
+                גלה איך לעבוד פחות ולהרוויח יותר — תוך 3 דקות
               </h1>
               <p className="text-white/80 text-base sm:text-lg mb-6 leading-relaxed">
-                סקר חינמי של 3 דקות שחושף את הנזילויות הנסתרות בעסק שלך, ומציע פתרונות אוטומציה מבוססי AI לחיסכון מיידי.
+                נתח את העסק שלך בחינם וגלה בדיוק אילו תהליכים גוזלים ממך זמן וכסף — עם תוכנית פעולה מותאמת אישית לאוטומציה וצמיחה.
               </p>
 
               {/* checkmarks */}
