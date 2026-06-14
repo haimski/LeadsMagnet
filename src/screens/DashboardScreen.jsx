@@ -84,6 +84,55 @@ function AnimatedNumber({ target, prefix = '', suffix = '' }) {
   )
 }
 
+// Pain point definitions with personal advisory tone
+const PAIN_DEFS = [
+  {
+    key: 'leadsMgmt',
+    label: 'ניהול לידים',
+    icon: '📋',
+    advisory: (score) =>
+      score >= 60
+        ? 'לידים שלא מקבלים מענה תוך שעה מאבדים 80% מהסיכוי לסגירה — זה לא תיאוריה, זה נתון שאני רואה שוב ושוב. כאן יש כסף שנופל ברצפה.'
+        : 'זמן המענה ללידים שלך יכול לשפר משמעותית את אחוז הסגירה. כל שיפור קטן כאן שווה הרבה בסוף החודש.',
+  },
+  {
+    key: 'salesScore',
+    label: 'תהליך מכירה',
+    icon: '📉',
+    advisory: (score) =>
+      score >= 60
+        ? 'אחוז הסגירה שלך מספר לי שהלידים טובים, אבל התהליך מאבד אותם בדרך. זה לא בעיה של מוצר — זה בעיה של מעקב ומבנה. זה ניתן לפתרון.'
+        : 'יש מקום לחזק את תהליך המכירה. פולואפ ממוקד ושיטתי יכול להעלות את אחוז הסגירה שלך בצורה ניכרת.',
+  },
+  {
+    key: 'adminScore',
+    label: 'עבודה אדמיניסטרטיבית',
+    icon: '⏰',
+    advisory: (score) =>
+      score >= 60
+        ? 'כל שעת אדמין ידנית היא שעה שלא הולכת ללקוחות ולצמיחה. עם כל הכבוד לסדר — חלק גדול מהעבודה הזו אפשר פשוט להוריד לאוטומציה.'
+        : 'יש עבודה ידנית שחוזרת על עצמה ואפשר לפשט אותה. גם שינוי קטן כאן ישחרר לך זמן יקר.',
+  },
+  {
+    key: 'retentionScore',
+    label: 'שימור לקוחות',
+    icon: '🔄',
+    advisory: (score) =>
+      score >= 60
+        ? 'הלקוחות שלך כבר סומכים עליך — הם רק צריכים סיבה לחזור. מערכת שימור פשוטה תכפיל את הערך מכל לקוח בלי לגייס לקוחות חדשים.'
+        : 'שיפור קל בתהליך השימור יניב תוצאות מהירות. לקוחות קיימים הם ההשקעה הכי טובה שלך.',
+  },
+  {
+    key: 'marketingScore',
+    label: 'שיווק שוטף',
+    icon: '📣',
+    advisory: (score) =>
+      score >= 60
+        ? 'בלי נוכחות שיווקית קבועה, אתה נעלם מהמודעות של הלקוחות שלך בין עסקה לעסקה. זה ניתן לתיקון בלי מאמץ — ובלי לכתוב תוכן בעצמך.'
+        : 'הגברת תדירות התקשורת עם לקוחות קיימים ופוטנציאליים תשמור אותך רלוונטי ותביא יותר הפניות.',
+  },
+]
+
 export default function DashboardScreen() {
   const navigate = useNavigate()
   const { leadData, showToast } = useApp()
@@ -96,6 +145,9 @@ export default function DashboardScreen() {
   const scores = computeScores(data)
   const { leakScore, monthlyLoss, roiPotential, leadsMgmt, salesScore, adminScore, retentionScore, marketingScore } = scores
 
+  const firstName = data.fullName ? data.fullName.trim().split(' ')[0] : ''
+
+  // Bar chart — RTL: reverse x-axis so bars extend from right (0) to left (max)
   const barData = {
     labels: ['ניהול לידים', 'מכירות', 'אדמיניסטרציה', 'שימור לקוחות', 'שיווק'],
     datasets: [{
@@ -113,8 +165,18 @@ export default function DashboardScreen() {
     maintainAspectRatio: false,
     plugins: { legend: { display: false }, tooltip: { rtl: true } },
     scales: {
-      x: { min: 0, max: 100, ticks: { callback: v => v + '%', font: { family: 'Assistant' } }, grid: { color: '#DBEAFE' } },
-      y: { ticks: { font: { family: 'Assistant', size: 12 } }, grid: { display: false } },
+      x: {
+        min: 0,
+        max: 100,
+        reverse: true, // RTL: bars open from right to left
+        ticks: { callback: v => v + '%', font: { family: 'Assistant' } },
+        grid: { color: '#DBEAFE' },
+      },
+      y: {
+        position: 'right', // labels on the right side (RTL reading direction)
+        ticks: { font: { family: 'Assistant', size: 12 } },
+        grid: { display: false },
+      },
     },
   }
 
@@ -150,13 +212,9 @@ export default function DashboardScreen() {
     },
   }
 
-  const painPoints = [
-    { label: 'ניהול לידים', score: leadsMgmt, desc: 'פניות שלא מקבלות מענה מהיר מספיק הולכות למתחרים' },
-    { label: 'תהליך מכירה', score: salesScore, desc: 'אחוז סגירה נמוך מצביע על חולשה בתהליך השכנוע' },
-    { label: 'עבודה אדמיניסטרטיבית', score: adminScore, desc: 'שעות רבות על משימות ידניות שניתן לאוטומט' },
-    { label: 'שימור לקוחות', score: retentionScore, desc: 'לקוחות לא חוזרים עולים יותר מגיוס לקוחות חדשים' },
-    { label: 'שיווק שוטף', score: marketingScore, desc: 'היעדר תוכן שיווקי קבוע מצמצם את החשיפה' },
-  ]
+  // Build pain points list sorted by score
+  const painPoints = PAIN_DEFS
+    .map(def => ({ ...def, score: scores[def.key] }))
     .filter(p => p.score > 20)
     .sort((a, b) => b.score - a.score)
     .slice(0, 5)
@@ -171,35 +229,44 @@ export default function DashboardScreen() {
     <>
       <Header />
       <main className="max-w-3xl mx-auto px-4 py-8 animate-fadeInUp">
+
         {/* Hero */}
-        <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6 text-center">
-          <p className="text-slate text-sm mb-1">שלום{data.bizName ? `, ${data.bizName}` : ''}! הנה תוצאות הסריקה שלך</p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-navy mb-6">דוח בריאות עסקי</h1>
+        <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6">
+          <p className="text-primary font-bold text-xs uppercase tracking-widest mb-1">הניתוח שלך מוכן</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-navy mb-1">
+            {firstName ? `${firstName}, הנה התמונה האמיתית של העסק שלך` : 'הנה התמונה האמיתית של העסק שלך'}
+          </h1>
+          <p className="text-slate text-sm mb-6">
+            על בסיס הנתונים שסיפקת, זיהינו את הנקודות שגובות ממך הכי הרבה — בזמן ובכסף.
+          </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
             <div className="flex flex-col items-center">
               <GaugeCircle score={leakScore} />
               <p className="text-sm text-slate mt-2 font-medium">מדד נזילות כולל</p>
             </div>
-            <div className="flex flex-col gap-4 text-center sm:text-right">
-              <div>
-                <p className="text-sm text-slate mb-1">הפסד חודשי משוער</p>
+            <div className="flex flex-col gap-4 text-center sm:text-right w-full sm:w-auto">
+              <div className="bg-red-50 rounded-xl p-4 border border-red-100">
+                <p className="text-xs text-slate mb-1 font-medium">הפסד חודשי משוער</p>
                 <p className="text-3xl font-extrabold text-danger">
                   <AnimatedNumber target={monthlyLoss} prefix="₪" />
                 </p>
+                <p className="text-xs text-slate mt-1">הולך לאיבוד בגלל תהליכים לא יעילים</p>
               </div>
-              <div>
-                <p className="text-sm text-slate mb-1">פוטנציאל שיפור חודשי</p>
+              <div className="bg-green-50 rounded-xl p-4 border border-green-100">
+                <p className="text-xs text-slate mb-1 font-medium">פוטנציאל שיפור חודשי</p>
                 <p className="text-3xl font-extrabold text-ok">
                   <AnimatedNumber target={roiPotential} prefix="₪" />
                 </p>
+                <p className="text-xs text-slate mt-1">ניתן להחזיר לעסק עם שינויים נכונים</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bar Chart */}
+        {/* Bar Chart — RTL */}
         <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6">
-          <h2 className="text-lg font-bold text-navy mb-4">פירוט נזילויות לפי תחום</h2>
+          <h2 className="text-lg font-bold text-navy mb-1">פירוט נזילויות לפי תחום</h2>
+          <p className="text-slate text-xs mb-4">ככל שהעמודה ארוכה יותר — כך גדל הפסד הכסף בתחום הזה</p>
           <div style={{ height: 220 }}>
             <Bar data={barData} options={barOptions} />
           </div>
@@ -207,27 +274,39 @@ export default function DashboardScreen() {
 
         {/* Radar Chart */}
         <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6">
-          <h2 className="text-lg font-bold text-navy mb-4">מפת בריאות עסקית (0-10)</h2>
+          <h2 className="text-lg font-bold text-navy mb-1">מפת בריאות עסקית (0-10)</h2>
           <div style={{ height: 260 }}>
             <Radar data={radarData} options={radarOptions} />
           </div>
+          <div className="mt-4 bg-primary-light rounded-xl p-3 border border-borderClr">
+            <p className="text-sm text-navy leading-relaxed">
+              <span className="font-bold">איך לקרוא את המפה:</span> כל ציר מייצג תחום בעסק שלך — ציון 10 אומר שהתחום עובד מצוין, ציון נמוך מסמן כי יש שם הפסד. ככל שהשטח הכחול גדול ומאוזן יותר, העסק שלך בריא ויציב יותר בכל החזיתות.
+            </p>
+          </div>
         </div>
 
-        {/* Pain Points */}
+        {/* Pain Points — personal advisory tone */}
         {painPoints.length > 0 && (
           <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6">
-            <h2 className="text-lg font-bold text-navy mb-4">נקודות הכאב המרכזיות</h2>
-            <div className="space-y-3">
+            <h2 className="text-lg font-bold text-navy mb-1">נקודות הכאב שלך — בגובה העיניים</h2>
+            <p className="text-slate text-xs mb-4">אלו התחומים שמושכים אותך אחורה — עם הסבר ישיר ממה שראיתי בעסקים דומים לשלך</p>
+            <div className="space-y-4">
               {painPoints.map((p, i) => (
-                <div key={p.label} className="flex items-start gap-3 p-3 rounded-xl border border-borderClr">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm text-white
+                <div key={p.key} className="flex items-start gap-3 p-4 rounded-xl border border-borderClr bg-slate-50">
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm text-white mt-0.5
                     ${p.score >= 60 ? 'bg-danger' : p.score >= 30 ? 'bg-warn' : 'bg-primary'}`}>
                     {i + 1}
                   </div>
-                  <div>
-                    <p className="font-bold text-navy text-sm">{p.label}</p>
-                    <p className="text-slate text-xs mt-0.5">{p.desc}</p>
-                    <div className="mt-1.5 w-full bg-borderClr rounded-full h-1.5">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-base">{p.icon}</span>
+                      <p className="font-bold text-navy text-sm">{p.label}</p>
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${p.score >= 60 ? 'bg-red-100 text-danger' : p.score >= 30 ? 'bg-amber-100 text-warn' : 'bg-blue-100 text-primary'}`}>
+                        {p.score}%
+                      </span>
+                    </div>
+                    <p className="text-slate text-sm leading-relaxed">{p.advisory(p.score)}</p>
+                    <div className="mt-2 w-full bg-borderClr rounded-full h-1.5">
                       <div
                         className={`h-1.5 rounded-full transition-all duration-700 ${p.score >= 60 ? 'bg-danger' : p.score >= 30 ? 'bg-warn' : 'bg-primary'}`}
                         style={{ width: `${p.score}%` }}
@@ -242,12 +321,15 @@ export default function DashboardScreen() {
 
         {/* CTA */}
         <div className="bg-primary rounded-2xl p-6 text-center text-white mb-6">
-          <h2 className="text-xl font-extrabold mb-2">רוצה לדעת איך לסגור את הנזילויות?</h2>
-          <p className="text-sm opacity-90 mb-5">קבל תכנית פעולה אישית עם המלצות קונקרטיות לעסק שלך</p>
+          <p className="text-sm opacity-80 mb-1 font-medium">הצעד הבא שלך</p>
+          <h2 className="text-xl font-extrabold mb-2">
+            {firstName ? `${firstName}, הגיע הזמן לסגור את הפערים האלו` : 'הגיע הזמן לסגור את הפערים האלו'}
+          </h2>
+          <p className="text-sm opacity-90 mb-5">תוכנית פעולה ממוקדת שמראה לך בדיוק מה לשנות — ומה תרוויח מכל שינוי</p>
           <button
             onClick={() => navigate('/plan')}
             className="inline-flex items-center gap-2 bg-white text-primary font-bold px-8 py-3 rounded-full hover:bg-primary-light transition-colors">
-            לתכנית הפעולה שלי <span>◄</span>
+            לתוכנית הפעולה שלי <span>◄</span>
           </button>
         </div>
       </main>

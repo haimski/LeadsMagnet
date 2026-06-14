@@ -9,7 +9,7 @@ export default function Header({ backLink = false }) {
             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
           </svg>
         </div>
-        <span>בדיקת עסק חינמית</span>
+        <span>ניתוח עסקי | יועץ הצמיחה שלך</span>
       </Link>
       {backLink && (
         <Link to="/" className="text-primary font-semibold text-sm flex items-center gap-1 hover:text-primary-hover transition-colors">

@@ -16,16 +16,20 @@ export default function LandingScreen() {
       <Header />
       <main className="animate-fadeInUp">
         <div className="max-w-2xl mx-auto px-5 py-16 sm:py-24 text-center">
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-navy leading-tight mb-4">
-            גלה כמה כסף<br /><span className="text-primary">העסק שלך מפסיד</span><br />בכל חודש
+          <p className="text-primary font-bold text-sm uppercase tracking-widest mb-3">ניתוח עסקי חינמי · 3 דקות בלבד</p>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-navy leading-tight mb-5">
+            תעבד פחות.<br /><span className="text-primary">תרוויח יותר.</span>
           </h1>
-          <p className="text-lg sm:text-xl text-slate mb-10 max-w-md mx-auto leading-relaxed">
-            סקר חינמי של 3 דקות שחושף את הנזילויות הנסתרות בעסק שלך
+          <p className="text-lg sm:text-xl text-slate mb-3 max-w-lg mx-auto leading-relaxed">
+            ניתוח חכם שמגלה לך בדיוק איפה העסק שלך מאבד כסף — ואיך לעצור את זה עכשיו.
+          </p>
+          <p className="text-base text-slate mb-10 max-w-md mx-auto">
+            בסוף תקבל תוכנית פעולה אישית: מה לשנות, באיזה סדר, ומה תרוויח מזה.
           </p>
           <button
             onClick={() => navigate('/quiz')}
             className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold text-xl px-10 py-4 rounded-full transition-all hover:-translate-y-0.5 animate-pulseRing shadow-lg">
-            <span>התחל את הסריקה</span>
+            <span>קבל את הניתוח שלך</span>
             <span>◄</span>
           </button>
 
