@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import { useApp } from '../store'
 import { computeScores, formatNIS } from '../utils/scoring'
 
+/* ── Icons ─────────────────────────────────────────── */
 function LeadsIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
@@ -12,7 +13,6 @@ function LeadsIcon() {
     </svg>
   )
 }
-
 function OpsIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
@@ -20,7 +20,6 @@ function OpsIcon() {
     </svg>
   )
 }
-
 function SalesIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
@@ -28,7 +27,6 @@ function SalesIcon() {
     </svg>
   )
 }
-
 function RetentionIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
@@ -36,7 +34,6 @@ function RetentionIcon() {
     </svg>
   )
 }
-
 function TransformIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
@@ -44,8 +41,96 @@ function TransformIcon() {
     </svg>
   )
 }
+function ChatIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+    </svg>
+  )
+}
+function ContractIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
+      <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+    </svg>
+  )
+}
+function DatabaseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-7 h-7 fill-primary">
+      <path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17zm0-5c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23C7.61 10.55 9.72 11 12 11s4.39-.45 6-1.23V12z"/>
+    </svg>
+  )
+}
 
+/* ── Card definitions ───────────────────────────────── */
 const ALL_CARDS = [
+  {
+    id: 'customer-service',
+    icon: <ChatIcon />,
+    title: 'אוטומציה של שירות לקוחות',
+    type: 'שירות לקוחות',
+    weight: 0.38,
+    trigger: (s) => s.hasCustomerService,
+    desc: (d) =>
+      `שירות לקוחות ידני אוכל שעות יקרות מהצוות שלך ויוצר תגובות איטיות שמתסכלות לקוחות. בוט שירות חכם עונה לשאלות שגרתיות 24/7 — ומאפשר לצוות להתרכז בפניות שדורשות מגע אנושי אמיתי.`,
+    benefits: [
+      'מענה אוטומטי לשאלות שגרתיות 24/7',
+      'חיסכון של 60-70% מזמן שירות הלקוחות',
+      'זמן תגובה של שניות במקום שעות',
+      'שביעות רצון לקוחות גבוהה יותר',
+    ],
+    deliverables: [
+      'מיפוי 20 השאלות הנפוצות ביותר',
+      'בניית בוט שירות מותאם אישית',
+      'חיבור לוואטסאפ / אתר / מייל',
+      'העברה חלקה לנציג אנושי כשצריך',
+    ],
+  },
+  {
+    id: 'contracts',
+    icon: <ContractIcon />,
+    title: 'הפקת חוזים ומסמכים אוטומטית',
+    type: 'מסמכים משפטיים',
+    weight: 0.32,
+    trigger: (s) => s.hasContracts,
+    desc: (d) =>
+      `הפקת חוזים ידנית היא אחד הגורמים הכי נפוצים לעיכובים בסגירת עסקאות. כשהלקוח מוכן לחתום — אתה אמור לשלוח חוזה תוך דקות, לא ימים. מערכת אוטומטית יוצרת, שולחת וחותמת דיגיטלית בלחיצת כפתור.`,
+    benefits: [
+      'חוזה מוכן ונשלח תוך 3 דקות',
+      'חתימה דיגיטלית חוקית מכל מכשיר',
+      'תבניות מותאמות לכל סוג עסקה',
+      'ארכיון מסמכים אוטומטי ומסודר',
+    ],
+    deliverables: [
+      'בניית תבניות חוזה מותאמות לעסק',
+      'חיבור למערכת חתימה דיגיטלית',
+      'אוטומציה של שליחה ומעקב',
+      'ניהול מסמכים בענן',
+    ],
+  },
+  {
+    id: 'data-management',
+    icon: <DatabaseIcon />,
+    title: 'ניהול נתונים חכם ואוטומטי',
+    type: 'ניהול נתונים',
+    weight: 0.28,
+    trigger: (s) => s.hasDataMgmt,
+    desc: (d) =>
+      `עדכון ידני של רשומות, טבלאות ומאגרי מידע הוא עבודה מייגעת שגורמת לטעויות ולבזבוז זמן. אוטומציה של ניהול הנתונים שלך תחסוך שעות בשבוע, תמנע כפילויות ותיתן לך תמונה עדכנית בזמן אמת תמיד.`,
+    benefits: [
+      'נתונים מסונכרנים בין כל הכלים אוטומטית',
+      'אפס כפילויות ואפס שגיאות הקלדה',
+      'דוחות ותובנות אוטומטיים',
+      'גישה לכל המידע מכל מקום',
+    ],
+    deliverables: [
+      'מיפוי וניתוח מאגרי הנתונים הקיימים',
+      'בניית אינטגרציות אוטומטיות בין מערכות',
+      'דשבורד ניהולי עם נתונים חיים',
+      'הדרכה וליווי הצוות',
+    ],
+  },
   {
     id: 'leads',
     icon: <LeadsIcon />,
@@ -53,12 +138,13 @@ const ALL_CARDS = [
     type: 'ניהול לידים',
     weight: 0.35,
     trigger: (s) => s.leadsMgmt > 25,
-    desc: (d) => `העסק שלך מפסיד לידים בגלל זמן מענה של ${d.responseTime || 'שעות רבות'}. מערכת אוטומטית תשיב בשניות ותגדיל את אחוז הסגירה.`,
+    desc: (d) =>
+      `העסק שלך מפסיד לידים בגלל זמן מענה של ${d.responseTime || 'שעות רבות'}. מערכת אוטומטית תשיב בשניות ותגדיל את אחוז הסגירה.`,
     benefits: [
       'מענה אוטומטי ללידים תוך שניות',
       'ניקוד וסינון לידים לפי פוטנציאל',
       'פולואפ אוטומטי לאחר יצירת קשר',
-      'דאשבורד מכירות בזמן אמת',
+      'דשבורד מכירות בזמן אמת',
     ],
     deliverables: [
       'הגדרת CRM מותאם לעסק',
@@ -74,7 +160,8 @@ const ALL_CARDS = [
     type: 'תפעול',
     weight: 0.30,
     trigger: (s) => s.adminScore > 25,
-    desc: (d) => `${d.adminHours || 10} שעות שבועיות על עבודה ידנית — זה ${Math.round((d.adminHours || 10) * 4)} שעות בחודש שאפשר לפנות לצמיחה.`,
+    desc: (d) =>
+      `${d.adminHours || 10} שעות שבועיות על עבודה ידנית — זה ${Math.round((d.adminHours || 10) * 4)} שעות בחודש שאפשר לפנות לצמיחה.`,
     benefits: [
       'הנפקת הצעות מחיר וחשבוניות אוטומטית',
       'תזכורות ופולואפ ללקוחות',
@@ -95,7 +182,8 @@ const ALL_CARDS = [
     type: 'מכירות',
     weight: 0.25,
     trigger: (s) => s.salesScore > 25,
-    desc: (d) => `אחוז סגירה של ${d.closingRate || 30}% אומר שרוב הפניות לא הופכות ללקוחות. שיפור מהסקריפט, פולואפ ועוד יכול להכפיל את ההכנסה.`,
+    desc: (d) =>
+      `אחוז סגירה של ${d.closingRate || 30}% אומר שרוב הפניות לא הופכות ללקוחות. שיפור הסקריפט, הפולואפ ועוד יכול להכפיל את ההכנסה.`,
     benefits: [
       'סקריפט מכירה מותאם לתחום',
       'מדידת שלבים בתהליך המכירה',
@@ -116,7 +204,8 @@ const ALL_CARDS = [
     type: 'שימור',
     weight: 0.20,
     trigger: (s) => s.retentionScore > 25,
-    desc: (d) => `עם ${d.returnRate || 40}% חזרת לקוחות, יש פוטנציאל ענק לגדול ממה שכבר יש לך. שימור עולה פחות מגיוס.`,
+    desc: (d) =>
+      `עם ${d.returnRate || 40}% חזרת לקוחות, יש פוטנציאל ענק לגדול ממה שכבר יש לך. שימור עולה פחות מגיוס.`,
     benefits: [
       'מערכת ביקורות אוטומטית',
       'ניוזלטר ממוקד עם תוכן ערך',
@@ -137,11 +226,12 @@ const ALL_CARDS = [
     type: 'כולל',
     weight: 0.40,
     trigger: (s) => s.leakScore >= 50,
-    desc: (d) => `מדד נזילות גבוה מצביע על כך שהעסק שלך יכול ליהנות ממסגרת עבודה דיגיטלית מלאה — חיסכון גדול בזמן והגדלת הכנסות.`,
+    desc: () =>
+      `מדד נזילות גבוה מצביע על כך שהעסק שלך יכול ליהנות ממסגרת עבודה דיגיטלית מלאה — חיסכון גדול בזמן והגדלת הכנסות.`,
     benefits: [
       'ניהול לקוחות מרכזי (CRM)',
       'אוטומציה שיווקית ומכירתית',
-      'דאשבורד ניהולי בזמן אמת',
+      'דשבורד ניהולי בזמן אמת',
       'אינטגרציה של כל הכלים',
     ],
     deliverables: [
@@ -153,6 +243,7 @@ const ALL_CARDS = [
   },
 ]
 
+/* ── Accordion ──────────────────────────────────────── */
 function Accordion({ title, items }) {
   const [open, setOpen] = useState(false)
   return (
@@ -177,6 +268,7 @@ function Accordion({ title, items }) {
   )
 }
 
+/* ── Screen ─────────────────────────────────────────── */
 export default function RecoScreen() {
   const { leadData, showToast } = useApp()
   const navigate = useNavigate()
@@ -187,14 +279,12 @@ export default function RecoScreen() {
   const data = Object.keys(leadData).length > 0 ? leadData : stored
 
   const scores = computeScores(data)
-  const { monthlyLoss } = scores
+  const { monthlyLoss, roiPotential } = scores
 
-  const selectedCards = ALL_CARDS
-    .filter(c => c.trigger(scores))
-    .sort((a, b) => b.weight - a.weight)
-    .slice(0, 3)
-
-  const displayCards = selectedCards.length > 0 ? selectedCards : ALL_CARDS.slice(0, 3)
+  // Sort: triggered cards first (by weight desc), fill up to 3 with non-triggered
+  const triggered = ALL_CARDS.filter(c => c.trigger(scores)).sort((a, b) => b.weight - a.weight)
+  const rest      = ALL_CARDS.filter(c => !c.trigger(scores))
+  const displayCards = [...triggered, ...rest].slice(0, 3)
 
   const handleShare = () => {
     const url = window.location.origin + '?ref=share'
@@ -207,10 +297,13 @@ export default function RecoScreen() {
       <Header />
       <main className="max-w-3xl mx-auto px-4 py-8 animate-fadeInUp">
         <div className="text-center mb-8">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-navy mb-2">תכנית הפעולה שלך</h1>
-          <p className="text-slate">
-            על סמך הניתוח, המלצנו על {displayCards.length} צעדים שיביאו לחיסכון של עד{' '}
-            <strong className="text-ok">{formatNIS(roiPotential(scores))}</strong> בחודש
+          <p className="text-primary font-bold text-xs uppercase tracking-widest mb-2">תוכנית פעולה אישית</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-navy mb-2">
+            {data.fullName ? `${data.fullName.split(' ')[0]}, הנה הצעדים שישנו את העסק שלך` : 'הנה הצעדים שישנו את העסק שלך'}
+          </h1>
+          <p className="text-slate text-sm max-w-lg mx-auto">
+            על סמך הניתוח, זיהינו {displayCards.length} תחומים שיחזירו לך עד{' '}
+            <strong className="text-ok">{formatNIS(roiPotential)}</strong> בחודש — בזמן ובכסף.
           </p>
         </div>
 
@@ -218,7 +311,10 @@ export default function RecoScreen() {
           {displayCards.map((card, idx) => {
             const roi = Math.round(monthlyLoss * card.weight / 3)
             return (
-              <div key={card.id} className="bg-white rounded-2xl shadow-card border border-borderClr p-6 animate-fadeInUp" style={{ animationDelay: `${idx * 0.1}s` }}>
+              <div
+                key={card.id}
+                className="bg-white rounded-2xl shadow-card border border-borderClr p-6 animate-fadeInUp"
+                style={{ animationDelay: `${idx * 0.1}s` }}>
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-primary-light rounded-xl flex items-center justify-center flex-shrink-0">
                     {card.icon}
@@ -277,13 +373,11 @@ export default function RecoScreen() {
             </a>
           </div>
           <p className="text-xs opacity-60 mt-4">
-            {data.fullName ? `${data.fullName}, ` : ''}
-            נחזור אליך תוך יום עסקים אחד
+            {data.fullName ? `${data.fullName}, ` : ''}נחזור אליך תוך יום עסקים אחד
           </p>
         </div>
       </main>
 
-      {/* Share button */}
       <button
         onClick={handleShare}
         className="fixed bottom-6 left-6 bg-white border border-borderClr shadow-cardHover text-primary font-semibold text-sm px-4 py-2.5 rounded-full flex items-center gap-2 hover:bg-primary-light transition-colors z-50">
@@ -296,8 +390,4 @@ export default function RecoScreen() {
       <Footer />
     </>
   )
-}
-
-function roiPotential(scores) {
-  return scores.roiPotential
 }
