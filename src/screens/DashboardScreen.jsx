@@ -30,20 +30,21 @@ ChartJS.register(
   Legend
 )
 
-function GaugeCircle({ score, size = 140 }) {
+function GaugeCircle({ score, size = 140, dark = false }) {
   const radius = 54
   const circ = 2 * Math.PI * radius
   const strokeDashoffset = circ - (circ * Math.min(score, 100)) / 100
-  const color = score >= 60 ? '#DC2626' : score >= 30 ? '#D97706' : '#2563EB'
+  const color = score >= 60 ? '#DC2626' : score >= 30 ? '#D97706' : '#1A6FE8'
   const label = score >= 60 ? 'קריטי' : score >= 30 ? 'בינוני' : 'סביר'
+  const trackColor = dark ? 'rgba(255,255,255,0.2)' : '#D1D9F0'
 
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 120 120" className="-rotate-90">
-        <circle cx="60" cy="60" r={radius} fill="none" stroke="#DBEAFE" strokeWidth="10" />
+        <circle cx="60" cy="60" r={radius} fill="none" stroke={trackColor} strokeWidth="10" />
         <circle
           cx="60" cy="60" r={radius} fill="none"
-          stroke={color}
+          stroke={dark ? 'white' : color}
           strokeWidth="10"
           strokeDasharray={circ}
           strokeDashoffset={strokeDashoffset}
@@ -52,8 +53,8 @@ function GaugeCircle({ score, size = 140 }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-extrabold text-navy">{score}</span>
-        <span className="text-xs font-semibold" style={{ color }}>{label}</span>
+        <span className={`text-3xl font-extrabold ${dark ? 'text-white' : 'text-navy'}`}>{score}</span>
+        <span className={`text-xs font-semibold ${dark ? 'text-white/70' : ''}`} style={dark ? {} : { color }}>{label}</span>
       </div>
     </div>
   )
@@ -153,7 +154,7 @@ export default function DashboardScreen() {
     datasets: [{
       label: 'אחוז נזילות',
       data: [leadsMgmt, salesScore, adminScore, retentionScore, marketingScore],
-      backgroundColor: ['#2563EB', '#3B82F6', '#60A5FA', '#93C5FD', '#BFDBFE'],
+      backgroundColor: ['#1A6FE8', '#3B82F6', '#60A5FA', '#93C5FD', '#BFDBFE'],
       borderRadius: 6,
       borderSkipped: false,
     }],
@@ -170,7 +171,7 @@ export default function DashboardScreen() {
         max: 100,
         reverse: true, // RTL: bars open from right to left
         ticks: { callback: v => v + '%', font: { family: 'Assistant' } },
-        grid: { color: '#DBEAFE' },
+        grid: { color: '#D1D9F0' },
       },
       y: {
         position: 'right', // labels on the right side (RTL reading direction)
@@ -191,10 +192,10 @@ export default function DashboardScreen() {
         Math.round((100 - retentionScore) / 10),
         Math.round((100 - marketingScore) / 10),
       ],
-      backgroundColor: 'rgba(37,99,235,0.15)',
-      borderColor: '#2563EB',
+      backgroundColor: 'rgba(26,111,232,0.15)',
+      borderColor: '#1A6FE8',
       borderWidth: 2,
-      pointBackgroundColor: '#2563EB',
+      pointBackgroundColor: '#1A6FE8',
     }],
   }
 
@@ -206,7 +207,7 @@ export default function DashboardScreen() {
       r: {
         min: 0, max: 10,
         ticks: { stepSize: 2, font: { family: 'Assistant', size: 10 } },
-        grid: { color: '#DBEAFE' },
+        grid: { color: '#D1D9F0' },
         pointLabels: { font: { family: 'Assistant', size: 11 } },
       },
     },
@@ -230,91 +231,90 @@ export default function DashboardScreen() {
       <Header />
       <main className="max-w-3xl mx-auto px-4 py-8 animate-fadeInUp">
 
-        {/* Hero */}
-        <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6">
-          <p className="text-primary font-bold text-xs uppercase tracking-widest mb-1">הניתוח שלך מוכן</p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-navy mb-1">
-            {firstName ? `${firstName}, הנה התמונה האמיתית של העסק שלך` : 'הנה התמונה האמיתית של העסק שלך'}
-          </h1>
-          <p className="text-slate text-sm mb-6">
-            על בסיס הנתונים שסיפקת, זיהינו את הנקודות שגובות ממך הכי הרבה — בזמן ובכסף.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
-            <div className="flex flex-col items-center">
-              <GaugeCircle score={leakScore} />
-              <p className="text-sm text-slate mt-2 font-medium">מדד נזילות כולל</p>
-            </div>
-            <div className="flex flex-col gap-4 text-center sm:text-right w-full sm:w-auto">
-              <div className="bg-red-50 rounded-xl p-4 border border-red-100">
-                <p className="text-xs text-slate mb-1 font-medium">הפסד חודשי משוער</p>
-                <p className="text-3xl font-extrabold text-danger">
-                  <AnimatedNumber target={monthlyLoss} prefix="₪" />
-                </p>
-                <p className="text-xs text-slate mt-1">הולך לאיבוד בגלל תהליכים לא יעילים</p>
+        {/* Hero banner — Synergix dark blue */}
+        <div className="rounded-2xl overflow-hidden mb-6" style={{ background: 'linear-gradient(135deg, #1A6FE8 0%, #0D1B3E 70%)' }}>
+          <div className="p-6 sm:p-8">
+            <p className="text-white/70 font-semibold text-xs uppercase tracking-widest mb-1">
+              {firstName ? `${firstName} — הניתוח שלך מוכן` : 'הניתוח שלך מוכן'}
+            </p>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-white mb-6">
+              הנה התמונה האמיתית של העסק שלך
+            </h1>
+            <div className="flex flex-col sm:flex-row items-center gap-6">
+              {/* Gauge */}
+              <div className="flex flex-col items-center flex-shrink-0">
+                <GaugeCircle score={leakScore} dark />
+                <p className="text-white/70 text-xs mt-2 font-medium">מדד נזילות</p>
               </div>
-              <div className="bg-green-50 rounded-xl p-4 border border-green-100">
-                <p className="text-xs text-slate mb-1 font-medium">פוטנציאל שיפור חודשי</p>
-                <p className="text-3xl font-extrabold text-ok">
-                  <AnimatedNumber target={roiPotential} prefix="₪" />
-                </p>
-                <p className="text-xs text-slate mt-1">ניתן להחזיר לעסק עם שינויים נכונים</p>
+              {/* Metric cards */}
+              <div className="flex flex-col sm:flex-row gap-3 w-full">
+                <div className="flex-1 rounded-xl p-4" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)' }}>
+                  <p className="text-white/70 text-xs mb-1 font-medium text-right">פוטנציאל חיסכון</p>
+                  <p className="text-3xl font-extrabold text-ok text-right">
+                    +<AnimatedNumber target={roiPotential} prefix="₪" />
+                  </p>
+                </div>
+                <div className="flex-1 rounded-xl p-4" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)' }}>
+                  <p className="text-white/70 text-xs mb-1 font-medium text-right">הפסד משוער</p>
+                  <p className="text-3xl font-extrabold text-danger text-right">
+                    -<AnimatedNumber target={monthlyLoss} prefix="₪" />
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bar Chart — RTL */}
-        <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6">
-          <h2 className="text-lg font-bold text-navy mb-1">פירוט נזילויות לפי תחום</h2>
-          <p className="text-slate text-xs mb-4">ככל שהעמודה ארוכה יותר — כך גדל הפסד הכסף בתחום הזה</p>
-          <div style={{ height: 220 }}>
-            <Bar data={barData} options={barOptions} />
+        {/* Charts — side by side */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+          {/* Radar Chart */}
+          <div className="bg-white rounded-2xl shadow-card border border-borderClr p-5">
+            <h2 className="text-base font-bold text-navy mb-3">בריאות העסק</h2>
+            <div style={{ height: 220 }}>
+              <Radar data={radarData} options={radarOptions} />
+            </div>
+            <p className="text-xs text-slate mt-3 leading-relaxed border-t border-borderClr pt-2">
+              ציון 10 = תחום עובד מצוין. שטח גדול ומאוזן = עסק בריא ויציב בכל החזיתות.
+            </p>
           </div>
-        </div>
 
-        {/* Radar Chart */}
-        <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6">
-          <h2 className="text-lg font-bold text-navy mb-1">מפת בריאות עסקית (0-10)</h2>
-          <div style={{ height: 260 }}>
-            <Radar data={radarData} options={radarOptions} />
-          </div>
-          <div className="mt-4 bg-primary-light rounded-xl p-3 border border-borderClr">
-            <p className="text-sm text-navy leading-relaxed">
-              <span className="font-bold">איך לקרוא את המפה:</span> כל ציר מייצג תחום בעסק שלך — ציון 10 אומר שהתחום עובד מצוין, ציון נמוך מסמן כי יש שם הפסד. ככל שהשטח הכחול גדול ומאוזן יותר, העסק שלך בריא ויציב יותר בכל החזיתות.
+          {/* Bar Chart — RTL */}
+          <div className="bg-white rounded-2xl shadow-card border border-borderClr p-5">
+            <h2 className="text-base font-bold text-navy mb-3">פירוט הנזילויות</h2>
+            <div style={{ height: 220 }}>
+              <Bar data={barData} options={barOptions} />
+            </div>
+            <p className="text-xs text-slate mt-3 leading-relaxed border-t border-borderClr pt-2">
+              עמודה ארוכה יותר = הפסד גדול יותר בתחום הזה
             </p>
           </div>
         </div>
 
-        {/* Pain Points — personal advisory tone */}
+        {/* Pain Points — Synergix card style with left border accent */}
         {painPoints.length > 0 && (
           <div className="bg-white rounded-2xl shadow-card border border-borderClr p-6 mb-6">
-            <h2 className="text-lg font-bold text-navy mb-1">נקודות הכאב שלך — בגובה העיניים</h2>
+            <h2 className="text-lg font-bold text-navy mb-1">נקודות תורפה קריטיות</h2>
             <p className="text-slate text-xs mb-4">אלו התחומים שמושכים אותך אחורה — עם הסבר ישיר ממה שראיתי בעסקים דומים לשלך</p>
-            <div className="space-y-4">
-              {painPoints.map((p, i) => (
-                <div key={p.key} className="flex items-start gap-3 p-4 rounded-xl border border-borderClr bg-slate-50">
-                  <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm text-white mt-0.5
-                    ${p.score >= 60 ? 'bg-danger' : p.score >= 30 ? 'bg-warn' : 'bg-primary'}`}>
-                    {i + 1}
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-base">{p.icon}</span>
-                      <p className="font-bold text-navy text-sm">{p.label}</p>
-                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${p.score >= 60 ? 'bg-red-100 text-danger' : p.score >= 30 ? 'bg-amber-100 text-warn' : 'bg-blue-100 text-primary'}`}>
-                        {p.score}%
-                      </span>
-                    </div>
-                    <p className="text-slate text-sm leading-relaxed">{p.advisory(p.score)}</p>
-                    <div className="mt-2 w-full bg-borderClr rounded-full h-1.5">
-                      <div
-                        className={`h-1.5 rounded-full transition-all duration-700 ${p.score >= 60 ? 'bg-danger' : p.score >= 30 ? 'bg-warn' : 'bg-primary'}`}
-                        style={{ width: `${p.score}%` }}
-                      />
+            <div className="space-y-3">
+              {painPoints.map((p, i) => {
+                const accentColor = p.score >= 60 ? '#DC2626' : p.score >= 30 ? '#D97706' : '#1A6FE8'
+                return (
+                  <div key={p.key} className="flex gap-0 rounded-xl overflow-hidden border border-borderClr">
+                    {/* colored left accent */}
+                    <div className="w-1 flex-shrink-0" style={{ background: accentColor }} />
+                    <div className="flex-1 p-4 bg-white">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span className="text-base">{p.icon}</span>
+                        <p className="font-bold text-navy text-sm">{p.label}</p>
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-pageBg" style={{ color: accentColor }}>
+                          {p.score}%
+                        </span>
+                      </div>
+                      <p className="text-slate text-sm leading-relaxed">{p.advisory(p.score)}</p>
                     </div>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         )}

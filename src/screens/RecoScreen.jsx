@@ -299,83 +299,91 @@ export default function RecoScreen() {
         <div className="text-center mb-8">
           <p className="text-primary font-bold text-xs uppercase tracking-widest mb-2">תוכנית פעולה אישית</p>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-navy mb-2">
-            {data.fullName ? `${data.fullName.split(' ')[0]}, הנה הצעדים שישנו את העסק שלך` : 'הנה הצעדים שישנו את העסק שלך'}
+            המלצות אופטימיזציה מותאמות
           </h1>
           <p className="text-slate text-sm max-w-lg mx-auto">
-            על סמך הניתוח, זיהינו {displayCards.length} תחומים שיחזירו לך עד{' '}
-            <strong className="text-ok">{formatNIS(roiPotential)}</strong> בחודש — בזמן ובכסף.
+            ניתחנו את התהליכים העסקיים שלך. הנה הצעדים הבאים למיקסום היעילות והפחתת תפעוליות.
           </p>
         </div>
 
-        <div className="space-y-5 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
           {displayCards.map((card, idx) => {
             const roi = Math.round(monthlyLoss * card.weight / 3)
             return (
               <div
                 key={card.id}
-                className="bg-white rounded-2xl shadow-card border border-borderClr p-6 animate-fadeInUp"
+                className="bg-white rounded-2xl shadow-card border border-borderClr overflow-hidden animate-fadeInUp flex flex-col"
                 style={{ animationDelay: `${idx * 0.1}s` }}>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-primary-light rounded-xl flex items-center justify-center flex-shrink-0">
+                {/* Blue top accent */}
+                <div className="h-1 bg-primary" />
+                <div className="p-5 flex flex-col flex-1">
+                  {/* Icon */}
+                  <div className="w-12 h-12 bg-pageBg rounded-xl flex items-center justify-center mb-3">
                     {card.icon}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <span className="text-xs bg-primary-light text-primary font-semibold px-2.5 py-0.5 rounded-full">{card.type}</span>
-                      <span className="text-xs text-ok font-semibold">פוטנציאל: {formatNIS(roi)} / חודש</span>
-                    </div>
-                    <h2 className="text-lg font-bold text-navy mb-2">{card.title}</h2>
-                    <p className="text-slate text-sm leading-relaxed mb-3">{card.desc(data)}</p>
+                  <h2 className="text-base font-bold text-navy mb-2">{card.title}</h2>
+                  <p className="text-slate text-sm leading-relaxed mb-3 flex-1">{card.desc(data)}</p>
 
-                    <div>
-                      <p className="text-xs font-bold text-navy mb-2">יתרונות עיקריים:</p>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">
-                        {card.benefits.map((b, i) => (
-                          <li key={i} className="flex items-center gap-2 text-sm text-slate">
-                            <span className="text-ok text-base leading-none">✓</span>
-                            {b}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  <ul className="space-y-1.5 mb-4">
+                    {card.benefits.slice(0, 2).map((b, i) => (
+                      <li key={i} className="flex items-center gap-2 text-sm text-slate">
+                        <div className="w-4 h-4 rounded-full bg-ok/10 flex items-center justify-center flex-shrink-0">
+                          <span className="text-ok text-xs font-bold leading-none">✓</span>
+                        </div>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
 
-                    <Accordion title="מה כלול בשירות?" items={card.deliverables} />
+                  <div className="border border-borderClr rounded-xl px-4 py-2 text-center">
+                    <span className="text-xs font-semibold text-navy">חיסכון: </span>
+                    <span className="text-sm font-bold text-primary">{formatNIS(roi)}/חודש</span>
                   </div>
+
+                  <Accordion title="מה כלול בשירות?" items={card.deliverables} />
                 </div>
               </div>
             )
           })}
         </div>
 
-        {/* Final CTA */}
-        <div className="bg-navy rounded-2xl p-8 text-center text-white">
-          <h2 className="text-2xl font-extrabold mb-2">מוכן להתחיל?</h2>
-          <p className="opacity-80 mb-6 text-sm leading-relaxed">
-            נשמח לשוחח ולהציג לך כיצד אנחנו יכולים לממש את הפוטנציאל שזיהינו בעסק שלך.<br />
-            ייעוץ ראשוני ללא עלות וללא התחייבות.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href="tel:+972500000000"
-              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold px-8 py-3 rounded-full transition-colors">
-              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white">
-                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        {/* Final CTA — Synergix dark gradient banner */}
+        <div className="rounded-2xl overflow-hidden mb-6" style={{ background: 'linear-gradient(135deg, #1A6FE8 0%, #0D1B3E 70%)' }}>
+          <div className="p-8 flex flex-col sm:flex-row items-center gap-6">
+            {/* Tech visual placeholder */}
+            <div className="hidden sm:flex w-40 h-32 rounded-xl items-center justify-center flex-shrink-0 opacity-40"
+              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}>
+              <svg viewBox="0 0 48 48" className="w-20 h-20 fill-white/50">
+                <path d="M40 8H8C5.79 8 4 9.79 4 12v24c0 2.21 1.79 4 4 4h32c2.21 0 4-1.79 4-4V12c0-2.21-1.79-4-4-4zm-4 24H12v-4h24v4zm0-8H12v-4h24v4zm0-8H12v-4h24v4z"/>
               </svg>
-              התקשר עכשיו
-            </a>
-            <a
-              href="mailto:info@example.com?subject=ייעוץ אוטומציה עסקית"
-              className="inline-flex items-center justify-center gap-2 bg-white text-navy font-bold px-8 py-3 rounded-full hover:bg-primary-light transition-colors">
-              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-navy">
-                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-              </svg>
-              שלח מייל
-            </a>
+            </div>
+            <div className="flex-1 text-right">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">מוכן לעצור את נזילת הכספים?</h2>
+              <p className="text-white/70 mb-6 text-sm leading-relaxed">
+                ייעוץ ראשוני חינמי ללא התחייבות. נשמח להציג לך כיצד אנחנו יכולים לממש את הפוטנציאל שזיהינו בעסק שלך.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a href="tel:+972500000000"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-3 rounded-xl transition-colors">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white flex-shrink-0">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                  </svg>
+                  קבע שיחת ייעוץ חינמית
+                </a>
+                <a href={`mailto:info@synergix.tech?subject=ייעוץ אוטומציה עסקית&body=שלום, אני מעוניין לקבל ייעוץ לגבי אוטומציה עסקית.`}
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold px-6 py-3 rounded-xl transition-colors">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white flex-shrink-0">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                  </svg>
+                  שלח לי את הניתוח
+                </a>
+              </div>
+            </div>
           </div>
-          <p className="text-xs opacity-60 mt-4">
-            {data.fullName ? `${data.fullName}, ` : ''}נחזור אליך תוך יום עסקים אחד
-          </p>
         </div>
+
+        {/* Trust bar */}
+        <p className="text-center text-xs text-slate/50 mb-6 uppercase tracking-widest">TRUSTED BY INNOVATORS</p>
       </main>
 
       <button
