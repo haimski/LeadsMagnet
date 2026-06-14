@@ -30,9 +30,8 @@ export default function LandingScreen() {
 
           {/* Headline */}
           <h1 className="text-3xl sm:text-5xl font-extrabold text-navy leading-tight mb-5">
-            גלה אם אתה יכול<br />
-            <span className="text-primary">לעבוד פחות ולהרוויח יותר</span><br />
-            באמצעות אוטומציה ובינה מלאכותית
+            גלו איך תוכלו<br />
+            <span className="text-primary">לעבוד פחות ולהרוויח יותר</span>
           </h1>
 
           {/* Subheadline */}
