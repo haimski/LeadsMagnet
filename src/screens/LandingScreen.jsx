@@ -118,11 +118,17 @@ export default function LandingScreen() {
               התחל סריקה עכשיו <span>←</span>
             </button>
 
-            {/* mini feature row */}
-            <div className="flex justify-end gap-5 mt-5">
-              {[{ icon: '⚡', text: 'גלה נזילויות' }, { icon: '🤖', text: 'AI ואוטומציה' }, { icon: '💰', text: 'תוכנית פעולה' }].map(f => (
-                <div key={f.text} className="flex items-center gap-1.5 text-white/60 text-xs font-medium">
-                  <span>{f.icon}</span><span>{f.text}</span>
+            {/* Feature cards */}
+            <div className="grid grid-cols-3 gap-2 mt-5">
+              {[
+                { icon: '⚡', title: 'גלה את הנזילויות', desc: 'בדיוק איפה הכסף והזמן שלך הולכים לאיבוד.' },
+                { icon: '🤖', title: 'אוטומציה ו-AI', desc: 'אילו תהליכים אפשר להפעיל על טייס אוטומטי.' },
+                { icon: '💰', title: 'תוכנית פעולה', desc: 'מה לשנות, באיזה סדר, וכמה זה שווה לך.' },
+              ].map(f => (
+                <div key={f.title} className="rounded-xl p-3 text-right" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)' }}>
+                  <div className="text-xl mb-1">{f.icon}</div>
+                  <p className="font-bold text-white text-xs mb-0.5">{f.title}</p>
+                  <p className="text-white/55 text-xs leading-snug">{f.desc}</p>
                 </div>
               ))}
             </div>
